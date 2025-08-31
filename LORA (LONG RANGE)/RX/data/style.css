@@ -1,0 +1,86 @@
+body {
+    background: linear-gradient(135deg, #232526 0%, #414345 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.dashboard-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: rgba(34, 40, 49, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    padding: 32px 24px 16px 24px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 32px;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #00adb5;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.card {
+    background: #393e46;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    padding: 24px 32px;
+    min-width: 140px;
+    flex: 1 1 140px;
+    max-width: 180px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 8px 32px rgba(0,173,181,0.15);
+}
+
+.card h2 {
+    margin: 0 0 12px 0;
+    font-size: 1.2rem;
+    color: #00adb5;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 1.6rem;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+footer {
+    margin-top: 24px;
+    color: #aaa;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        padding: 16px 4px 8px 4px;
+    }
+    .cards {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .card {
+        min-width: unset;
+        max-width: unset;
+        padding: 16px 8px;
+    }
+}

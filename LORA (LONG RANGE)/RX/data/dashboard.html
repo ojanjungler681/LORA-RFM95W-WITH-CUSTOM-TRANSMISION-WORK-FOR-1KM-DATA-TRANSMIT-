@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoRa Receiver Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>LoRa Receiver Dashboard</h1>
+        <div class="cards">
+            <div class="card">
+                <h2>CO2</h2>
+                <p id="co2">0.00 ppm</p>
+            </div>
+            <div class="card">
+                <h2>Pkts/ms</h2>
+                <p id="pkts">0.00</p>
+            </div>
+        </div>
+        <footer>
+            <p>LoRa MAX RANGE Receiver &copy; 2025</p>
+        </footer>
+    </div>
+    <script>
+        let lastPkts = 0;
+        let pkts = 0;
+        let lastUpdate = Date.now();
+        setInterval(() => {
+            pkts = 0;
+        }, 1000);
+        async function updateData() {
+            try {
+                const response = await fetch('/data');
+                if (!response.ok) return;
+                const data = await response.json();
+                document.getElementById('co2').textContent = data.ppm.toFixed(2) + ' ppm';
+                document.getElementById('pkts').textContent = data.pkts.toFixed(2);
+            } catch (e) {
+                // Gagal fetch, biarkan saja
+            }
+        }
+        setInterval(updateData, 1000);
+        updateData();
+    </script>
+</body>
+</html>
